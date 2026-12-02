@@ -1,4 +1,3 @@
-import { Suspense } from "react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { eq } from "drizzle-orm"
@@ -7,7 +6,7 @@ import { readingList } from "@/db/schema"
 import { getCurrentUser } from "../services/session"
 import { generateToken, markAsRead } from "../actions/me"
 
-const MeContent = async () => {
+export default async function MePage() {
   const user = await getCurrentUser()
 
   if (!user) {
@@ -144,13 +143,5 @@ const MeContent = async () => {
         )}
       </section>
     </div>
-  )
-}
-
-export default function MePage() {
-  return (
-    <Suspense fallback={<p className="text-gray-500">Loading profile...</p>}>
-      <MeContent />
-    </Suspense>
   )
 }

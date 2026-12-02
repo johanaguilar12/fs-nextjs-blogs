@@ -1,8 +1,7 @@
-import { Suspense } from "react"
 import Link from "next/link"
 import { getBlogs } from "../services/blogs"
 
-const BlogsList = async ({
+const Blogs = async ({
   searchParams,
 }: {
   searchParams: Promise<{ filter?: string }>
@@ -11,7 +10,8 @@ const BlogsList = async ({
   const blogs = await getBlogs(filter)
 
   return (
-    <>
+    <div>
+      <h2 className="text-2xl font-bold mb-4">Blogs</h2>
       <form action="/blogs" method="get" className="flex gap-2 mb-6">
         <input
           type="text"
@@ -58,21 +58,6 @@ const BlogsList = async ({
           </li>
         ))}
       </ul>
-    </>
-  )
-}
-
-const Blogs = ({
-  searchParams,
-}: {
-  searchParams: Promise<{ filter?: string }>
-}) => {
-  return (
-    <div>
-      <h2 className="text-2xl font-bold mb-4">Blogs</h2>
-      <Suspense fallback={<p className="text-gray-500">Loading blogs...</p>}>
-        <BlogsList searchParams={searchParams} />
-      </Suspense>
     </div>
   )
 }
