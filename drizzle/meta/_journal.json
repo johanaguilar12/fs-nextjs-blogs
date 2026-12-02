@@ -8,6 +8,13 @@
       "when": 1796249592469,
       "tag": "0000_rapid_carmella_unuscione",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796249628636,
+      "tag": "0001_tricky_dragon_lord",
+      "breakpoints": true
     }
   ]
 }
