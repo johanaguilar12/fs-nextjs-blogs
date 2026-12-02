@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { getBlogById } from "../../services/blogs"
+import { incrementLikes } from "../../actions/blogs"
 
 const BlogDetails = async ({
   params,
@@ -22,6 +23,10 @@ const BlogDetails = async ({
         URL: <a href={blog.url}>{blog.url}</a>
       </p>
       <p>Likes: {blog.likes}</p>
+      <form action={incrementLikes}>
+        <input type="hidden" name="id" value={blog.id} />
+        <button type="submit">like</button>
+      </form>
     </div>
   )
 }

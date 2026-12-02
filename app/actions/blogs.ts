@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
-import { addBlog } from "../services/blogs"
+import { addBlog, likeBlog } from "../services/blogs"
 
 export const createBlog = async (formData: FormData) => {
   const title = formData.get("title") as string
@@ -12,4 +12,11 @@ export const createBlog = async (formData: FormData) => {
   addBlog(title, author, url)
   revalidatePath("/blogs")
   redirect("/blogs")
+}
+
+export const incrementLikes = async (formData: FormData) => {
+  const id = Number(formData.get("id"))
+  likeBlog(id)
+  revalidatePath(`/blogs/${id}`)
+  revalidatePath("/blogs")
 }
