@@ -54,7 +54,11 @@ export const createBlog = async (
 
   await addBlog(title, author, url)
   revalidatePath("/blogs")
-  redirect("/blogs")
+  return {
+    errors: {},
+    values: { title: "", author: "", url: "" },
+    success: true,
+  }
 }
 
 export const incrementLikes = async (formData: FormData) => {

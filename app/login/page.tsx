@@ -3,9 +3,11 @@
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
+import { useNotification } from "../components/NotificationContext"
 
 export default function LoginPage() {
   const router = useRouter()
+  const { showNotification } = useNotification()
   const [error, setError] = useState("")
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -20,31 +22,53 @@ export default function LoginPage() {
     if (result?.error) {
       setError("Invalid username or password")
     } else {
+      showNotification("welcome back")
       router.push("/")
       router.refresh()
     }
   }
 
   return (
-    <div>
-      <h2>Login</h2>
+    <div className="max-w-md mx-auto">
+      <h2 className="text-2xl font-bold mb-6">Login</h2>
       {error && (
-        <p data-testid="error-message" style={{ color: "red" }}>
+        <p
+          data-testid="error-message"
+          className="text-red-600 bg-red-50 border border-red-200 rounded p-3 mb-4 text-sm"
+        >
           {error}
         </p>
       )}
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label>
-            Username <input type="text" name="username" required />
+          <label htmlFor="username" className="block text-sm font-medium mb-1">
+            Username
           </label>
+          <input
+            id="username"
+            type="text"
+            name="username"
+            required
+            className="w-full border rounded px-3 py-2"
+          />
         </div>
         <div>
-          <label>
-            Password <input type="password" name="password" required />
+          <label htmlFor="password" className="block text-sm font-medium mb-1">
+            Password
           </label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            required
+            className="w-full border rounded px-3 py-2"
+          />
         </div>
-        <button type="submit" data-testid="login-button">
+        <button
+          type="submit"
+          data-testid="login-button"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-medium"
+        >
           Login
         </button>
       </form>
