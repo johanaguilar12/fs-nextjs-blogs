@@ -6,10 +6,15 @@ const UsersList = async () => {
   const users = await getUsers()
 
   return (
-    <ul>
+    <ul className="space-y-2">
       {users.map((user) => (
-        <li key={user.id}>
-          <Link href={`/users/${user.username}`}>{user.name}</Link>
+        <li key={user.id} className="border rounded p-3 hover:bg-gray-50">
+          <Link
+            href={`/users/${user.username}`}
+            className="text-blue-600 hover:underline font-medium"
+          >
+            {user.name}
+          </Link>
         </li>
       ))}
     </ul>
@@ -19,8 +24,8 @@ const UsersList = async () => {
 const Users = () => {
   return (
     <div>
-      <h2>Users</h2>
-      <Suspense fallback={<div>Loading...</div>}>
+      <h2 className="text-2xl font-bold mb-4">Users</h2>
+      <Suspense fallback={<p className="text-gray-500">Loading users...</p>}>
         <UsersList />
       </Suspense>
     </div>
