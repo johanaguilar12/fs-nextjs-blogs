@@ -1,6 +1,7 @@
-import { desc, eq, ilike, sql } from "drizzle-orm"
-import { db } from "../../db"
-import { blogs } from "../../db/schema"
+import { desc, eq, ilike } from "drizzle-orm"
+import { db } from "@/db"
+import { blogs } from "@/db/schema"
+import { getCurrentUser } from "./session"
 
 export const getBlogs = async (filter?: string) => {
   const searchTerm = filter?.trim()
@@ -23,10 +24,11 @@ export const getBlogById = async (id: number) => {
 }
 
 export const addBlog = async (title: string, author: string, url: string) => {
-  const user = await db.query.users.findFirst({
-    orderBy: sql`RANDOM()`,
-  })
-  await db.insert(blogs).values({ title, author, url, userId: user?.id })
+  const user = await getCurrentUser()
+  if (!user) {
+    throw new Error("Not logged in")
+  }
+  await db.insert(blogs).values({ title, author, url, userId: user.id })
 }
 
 export const likeBlog = async (id: number) => {

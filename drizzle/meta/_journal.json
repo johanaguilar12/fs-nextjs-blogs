@@ -15,6 +15,13 @@
       "when": 1796249628636,
       "tag": "0001_tricky_dragon_lord",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796250016559,
+      "tag": "0002_fair_juggernaut",
+      "breakpoints": true
     }
   ]
 }
