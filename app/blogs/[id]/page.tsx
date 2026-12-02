@@ -1,7 +1,12 @@
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
+import { and, eq } from "drizzle-orm"
+import { db } from "@/db"
+import { readingList } from "@/db/schema"
 import { getBlogById } from "../../services/blogs"
+import { getCurrentUser } from "../../services/session"
 import { incrementLikes } from "../../actions/blogs"
+import { addToReadingList } from "../../actions/me"
 
 const BlogDetails = async ({
   params,
@@ -14,6 +19,22 @@ const BlogDetails = async ({
   if (!blog) {
     notFound()
   }
+
+  const currentUser = await getCurrentUser()
+  let inReadingList = false
+
+  if (currentUser) {
+    const existing = await db.query.readingList.findFirst({
+      where: and(
+        eq(readingList.userId, currentUser.id),
+        eq(readingList.blogId, blog.id)
+      ),
+    })
+    inReadingList = Boolean(existing)
+  }
+
+  const canAddToReadingList =
+    currentUser && blog.userId !== currentUser.id && !inReadingList
 
   return (
     <div data-testid="blog-detail" className="border rounded p-6 space-y-4">
@@ -45,6 +66,18 @@ const BlogDetails = async ({
             like
           </button>
         </form>
+        {canAddToReadingList && (
+          <form action={addToReadingList}>
+            <input type="hidden" name="blogId" value={blog.id} />
+            <button
+              type="submit"
+              data-testid="add-to-reading-list-button"
+              className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm"
+            >
+              add to reading list
+            </button>
+          </form>
+        )}
       </div>
     </div>
   )
